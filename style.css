@@ -67,101 +67,155 @@ body > *{
    HEADER
 ========================= */
 
-header{
-    height: 90px;
+/* =========================
+   HEADER & TOOLBAR (정렬 해결 💖)
+========================= */
 
+header {
+    height: 90px;
     background-image: url("header.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
     display: flex;
     align-items: center;
-    justify-content: flex-start;  /* 👈 핵심 */
+    justify-content: flex-start;
     padding-left: 25px;
 }
 
-.logo{
-
-    font-size:24px;
-
-    font-weight:700;
-
-}
-
-.toolbar{
+.toolbar {
     display: flex;
-    gap: 10px;
-
+    gap: 12px;
+    
+    /* 👇 핵심! 이 한 줄이 모든 버튼과 글자를 가로세로 정중앙 라인으로 칼정렬해 줍니다 */
+    align-items: center; 
+    
     margin-left: auto;
-    margin-right: 20px;  /* 💖 오른쪽 여백 */
+    margin-right: 20px;
 }
 
-.btn{
-    border: none;
-    border-radius: 999px; /* 💖 완전 둥글 */
+/* =========================
+   ULTRA Y2K CYBER JELLY BUTTONS 💅✨
+========================= */
 
-    padding: 10px 18px;
-
-    font-family: "Fredoka", sans-serif;
+.btn {
+    position: relative;
+    border: 3px solid #ffffff; /* 장난감 같은 두꺼운 흰색 테두리 */
+    border-radius: 30px; /* 동글동글한 알약/배지 모양 */
+    padding: 0 18px;
+    height: 42px; /* 모든 버튼의 높이를 강제로 통일! */
+    
+    font-family: "Fredoka", "Arial Rounded MT Bold", sans-serif;
     font-weight: 600;
-
+    font-size: 14px;
+    
+    /* 버튼 글자도 정중앙에 오도록 설정 */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    
     cursor: pointer;
+    overflow: hidden;
+    transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 통통 튀는 모션 */
 
-    transition: 0.2s;
-
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-
-  /* 💖 6번 glossy 여기 들어감 */
-    background-image: linear-gradient(
-        to bottom,
-        rgba(255,255,255,0.3),
-        rgba(0,0,0,0.1)
-    );
+    /* 💖 2000년대 특유의 액체/젤리 같은 하이라이트 그라데이션 */
+    background: linear-gradient(180deg, #ffffff 0%, #fff0f7 45%, #ffb6d5 50%, #ffd1e8 100%);
+    color: #ff2a85;
+    
+    /* 번지는 그림자 대신 쨍한 카툰 스타일 3D 스티커 그림자 */
+    box-shadow: 0px 4px 0px #ff66b2, 0px 8px 15px rgba(255, 105, 180, 0.3);
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
 }
 
-.btn:hover{
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+/* 🫧 버튼 상단에 반짝이는 유리창 광택 레이어 추가 */
+.btn::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    height: 35%;
+    background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.1));
+    border-radius: 20px 20px 4px 4px;
+    pointer-events: none;
 }
 
-.btn:active{
-    transform: scale(0.97);
+/* 마우스 올렸을 때 - 통통하게 부풀어 오름 */
+.btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0px 7px 0px #ff66b2, 0px 12px 20px rgba(255, 105, 180, 0.4);
 }
 
-/* 💖 핑크 (기본 메인 버튼) */
-.primary{
-    background: #ff4fa3;
+/* 클릭했을 때 - 밑으로 꾹 눌리는 리얼한 버튼 장난감 손맛 */
+.btn:active {
+    transform: translateY(4px) scale(0.97);
+    box-shadow: 0px 0px 0px #ff66b2, 0px 2px 5px rgba(255, 105, 180, 0.2);
+}
+
+/* 💖 핫핑크 메인 퀸카 버튼 (Add PDF) */
+.btn.primary {
+    background: linear-gradient(180deg, #ff94cb 0%, #ff52a2 45%, #ff1477 50%, #ff4fa3 100%);
     color: white;
+    box-shadow: 0px 4px 0px #b3004b, 0px 8px 15px rgba(255, 20, 119, 0.3);
+    text-shadow: 1px 1px 2px #7a0033;
 }
+.btn.primary:hover { box-shadow: 0px 7px 0px #b3004b, 0px 12px 20px rgba(255, 20, 119, 0.4); }
+.btn.primary:active { box-shadow: 0px 0px 0px #b3004b; }
 
-/* 💗 연핑크 (삭제 버튼 같은 거) */
-.danger{
-    background: #ffb6d5;
+/* 💗 바비 레트로 레드핑크 버튼 (Delete Selected) */
+.btn.danger {
+    background: linear-gradient(180deg, #ffccd5 0%, #ff8da1 45%, #ff4060 50%, #ff6680 100%);
     color: white;
+    box-shadow: 0px 4px 0px #b3001e, 0px 8px 15px rgba(255, 64, 96, 0.3);
+    text-shadow: 1px 1px 2px #66000f;
+}
+.btn.danger:hover { box-shadow: 0px 7px 0px #b3001e, 0px 12px 20px rgba(255, 64, 96, 0.4); }
+.btn.danger:active { box-shadow: 0px 0px 0px #b3001e; }
+
+/* 🫧 청량한 민트 젤리 버튼 (Save PDF) */
+.btn.success {
+    background: linear-gradient(180deg, #e6fff4 0%, #a3ffd6 45%, #33ff99 50%, #66ffa6 100%);
+    color: #00592d;
+    box-shadow: 0px 4px 0px #00994d, 0px 8px 15px rgba(51, 255, 153, 0.3);
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.6);
+}
+.btn.success:hover { box-shadow: 0px 7px 0px #00994d, 0px 12px 20px rgba(51, 255, 153, 0.4); }
+.btn.success:active { box-shadow: 0px 0px 0px #00994d; }
+
+
+/* =========================
+   🎀 변신! '맞춤' 라벨 다이어리 스티커화 🎀
+========================= */
+#zoomLabel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    
+    height: 34px; /* 버튼보다 살짝 작게 */
+    min-width: 65px;
+    padding: 0 10px;
+    
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px dashed #ff4fa3; /* 키치한 하이틴 다이어리 감성 점선 테두리 */
+    
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #ff4fa3;
+    
+    /* 위아래 엇나가는 버그 원천 차단 ❌ */
+    vertical-align: middle; 
+    
+    box-shadow: inset 0px 0px 6px rgba(255, 79, 163, 0.15);
+    transition: all 0.2s;
+    cursor: pointer;
 }
 
-/* 🫧 민트 (보조 버튼) */
-.mint{
-    background: #7fffd4;
-    color: #333;
-
-}
-
-.success{
-
-    background:var(--success);
-
-    color:white;
-
-}
-
-.danger{
-
-    background:var(--danger);
-
-    color:white;
-
+/* 맞춤 라벨 마우스 올리면 귀엽게 살짝 갸우뚱 흔들림 */
+#zoomLabel:hover {
+    background: #ffeef7;
+    transform: scale(1.05) rotate(-3deg);
 }
 
 /* =========================
@@ -203,6 +257,10 @@ header{
 
   height: 100vh;
     overflow-y: auto; /* 💖 여기만 스크롤 */
+
+width: 220px; 
+    flex-shrink: 0;
+
 }
 
 .panelTitle{
@@ -274,7 +332,7 @@ header{
     justify-content: center;
     align-items: center;
 
-    min-height: 120px;
+    min-height: 80px;
 
     background: linear-gradient(135deg, #fff0f7, #e0f7ff);
     /* 💖 핑크 + 민트 느낌 */
@@ -368,10 +426,20 @@ header{
 
 }
 
-#previewCanvas{
-    width: 100%;
+#previewCanvas {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
     height: auto;
     display: block;
+    background: white;
+    
+    /* 💖 하이틴 감성에 어울리는 예쁜 문서 그림자와 둥근 테두리 */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    
+    /* 크기가 바뀔 때 부드럽게 애니메이션 효과 */
+    transition: width 0.1s ease, height 0.1s ease;
 }
 
 /* =========================

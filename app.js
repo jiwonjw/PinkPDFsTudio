@@ -250,12 +250,10 @@ async function loadPDF(
             pageNo
         );
 
-        const viewport =
-        page.getViewport({
+        const viewport = page.getViewport({
+    scale: 1.5 // 0.45를 1.5 정도로 키워서 고화질로 렌더링
+});
 
-            scale:0.45
-
-        });
 
         const canvas =
         document.createElement(
@@ -453,6 +451,10 @@ function renderPageList(){
 // 큰 미리보기
 // ====================================
 
+// ====================================
+// 큰 미리보기
+// ====================================
+
 function showPreview(index){
 
     const page =
@@ -465,13 +467,14 @@ function showPreview(index){
     const ctx =
     previewCanvas.getContext("2d");
 
-    const scale = 2;
+    // 💖 90도, 270도 회전 상태 체크 (세로/가로 뒤바뀜 해결)
+    const isRotated = page.rotation === 90 || page.rotation === 270;
+    const baseWidth = page.thumbCanvas.width;
+    const baseHeight = page.thumbCanvas.height;
 
-    previewCanvas.width =
-    page.thumbCanvas.width * scale;
-
-    previewCanvas.height =
-    page.thumbCanvas.height * scale;
+    // 회전 여부에 따라 도화지(Canvas)의 실제 가로세로 비율을 완전히 전환해 줍니다.
+    previewCanvas.width = isRotated ? baseHeight : baseWidth;
+    previewCanvas.height = isRotated ? baseWidth : baseHeight;
 
     ctx.clearRect(
         0,
@@ -492,21 +495,21 @@ function showPreview(index){
         * Math.PI / 180
     );
 
+    // 💖 이미지를 그릴 때는 회전 전 순수 이미지 크기(baseWidth, baseHeight)를 기준으로 중심에 맞춰 그려야 찌그러지지 않습니다.
     ctx.drawImage(
-
         page.thumbCanvas,
-
-        -previewCanvas.width/2,
-        -previewCanvas.height/2,
-
-        previewCanvas.width,
-        previewCanvas.height
-
+        -baseWidth/2,
+        -baseHeight/2,
+        baseWidth,
+        baseHeight
     );
 
     ctx.restore();
 
+    // 💖 변경된 크기나 회전 상태에 맞춰 현재 확대/축소 스타일을 캔버스 뷰에 적용합니다.
+    applyCurrentZoom();
 }
+
 // ====================================
 // 선택 삭제
 // ====================================
@@ -665,68 +668,50 @@ function selectFirstPage(){
 // SortableJS
 // ====================================
 
+// ====================================
+// SortableJS
+// ====================================
+
 let sortable = null;
 
 function initializeSortable(){
 
     if(sortable){
-
         sortable.destroy();
-
     }
 
-    sortable =
-    new Sortable(
-
+    sortable = new Sortable(
         pageList,
-
         {
+            animation: 150,
+            ghostClass: "sortable-ghost",
+            chosenClass: "sortable-chosen",
 
-            animation:150,
+            // 👇 새롭게 추가된 스크롤 설정 부분 👇
+            scroll: true,
+            scrollSensitivity: 80,
+            scrollSpeed: 20,
+            forceFallback: true,
+            // 👆 여기까지 👆
 
-            ghostClass:
-            "sortable-ghost",
+            onEnd: (evt) => {
+                const oldIndex = evt.oldIndex;
+                const newIndex = evt.newIndex;
 
-            chosenClass:
-            "sortable-chosen",
-
-            onEnd:(evt)=>{
-
-                const oldIndex =
-                evt.oldIndex;
-
-                const newIndex =
-                evt.newIndex;
-
-                if(
-                    oldIndex===newIndex
-                ){
+                if(oldIndex === newIndex){
                     return;
                 }
 
-                const moved =
-                pageData.splice(
-                    oldIndex,
-                    1
-                )[0];
-
-                pageData.splice(
-                    newIndex,
-                    0,
-                    moved
-                );
+                const moved = pageData.splice(oldIndex, 1)[0];
+                pageData.splice(newIndex, 0, moved);
 
                 renderPageList();
-
                 updateStatus();
-
             }
-
         }
-
     );
-
 }
+
 // ====================================
 // 페이지 복제
 // ====================================
@@ -1019,3 +1004,61 @@ async function downloadPDF(){
     hideLoading();
 
 }
+
+// ====================================
+// 확대 / 축소 제어 로직 (안전장치 추가 ✨)
+// ====================================
+
+// 오류 방지를 위해 변수 선언을 맨 위로 끌어올립니다.
+let isZoomedMode = false;
+let zoomWidthValue = 0;
+
+function applyCurrentZoom() {
+    const zoomLabel = document.getElementById("zoomLabel");
+    
+    if (!isZoomedMode) {
+        previewCanvas.style.width = "auto";
+        previewCanvas.style.height = "auto";
+        previewCanvas.style.maxWidth = "100%";
+        previewCanvas.style.maxHeight = "100%";
+        
+        if (zoomLabel) zoomLabel.textContent = "맞춤";
+    } else {
+        previewCanvas.style.maxWidth = "none";
+        previewCanvas.style.maxHeight = "none";
+        previewCanvas.style.width = zoomWidthValue + "px";
+        previewCanvas.style.height = "auto";
+        
+        const percent = Math.round((zoomWidthValue / previewCanvas.width) * 100);
+        if (zoomLabel) zoomLabel.textContent = percent + "%";
+    }
+}
+
+// 💖 '?' (옵셔널 체이닝)을 추가해서 버튼이 실수로 지워져도 에러가 나지 않게 방어합니다.
+document.getElementById("zoomInBtn")?.addEventListener("click", () => {
+    if (pageData.length === 0 || currentPageIndex < 0) return;
+    if (!isZoomedMode) {
+        zoomWidthValue = previewCanvas.clientWidth;
+        isZoomedMode = true;
+    }
+    zoomWidthValue *= 1.2;
+    applyCurrentZoom();
+});
+
+document.getElementById("zoomOutBtn")?.addEventListener("click", () => {
+    if (pageData.length === 0 || currentPageIndex < 0) return;
+    if (!isZoomedMode) {
+        zoomWidthValue = previewCanvas.clientWidth;
+        isZoomedMode = true;
+    }
+    zoomWidthValue /= 1.2;
+    if (zoomWidthValue < previewCanvas.clientWidth * 0.5) {
+        isZoomedMode = false;
+    }
+    applyCurrentZoom();
+});
+
+document.getElementById("zoomLabel")?.addEventListener("click", () => {
+    isZoomedMode = false;
+    applyCurrentZoom();
+});

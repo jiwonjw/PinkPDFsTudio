@@ -37,53 +37,24 @@
 
    <div class="logo"></div>
 
-    <div class="toolbar">
+   <div class="toolbar">
+        <label for="pdfInput" class="btn primary">Add PDF</label>
+        
+        <button id="deleteSelectedBtn" class="btn danger">Delete Selected</button>
+        <button id="duplicateBtn" class="btn">Duplicate Page</button>
+        
+        <button id="rotateLeftBtn" class="btn">↺</button>
+        <button id="rotateRightBtn" class="btn">↻</button>
 
-        <label
-            for="pdfInput"
-            class="btn primary"
-        >
-            Add PDF
-        </label>
+        <button id="zoomOutBtn" class="btn">－</button>
+        <span id="zoomLabel" title="클릭하면 화면맞춤으로 리셋">맞춤</span>
+        <button id="zoomInBtn" class="btn">＋</button>
 
-        <button
-            id="deleteSelectedBtn"
-            class="btn danger"
-        >
-            Delete Selected
-        </button>
-
-        <button
-            id="duplicateBtn"
-            class="btn"
-        >
-            Duplicate Page
-        </button>
-
-        <button
-            id="rotateLeftBtn"
-            class="btn"
-        >
-            ↺
-        </button>
-
-        <button
-            id="rotateRightBtn"
-            class="btn"
-        >
-            ↻
-        </button>
-
-        <button
-            id="downloadBtn"
-            class="btn success"
-        >
-            Save PDF
-        </button>
-
+        <button id="downloadBtn" class="btn success">Save PDF</button>
     </div>
 
-</header>
+ </header> ```
+
 
 <input
     type="file"
