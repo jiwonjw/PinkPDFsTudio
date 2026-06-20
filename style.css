@@ -1,0 +1,480 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --primary:#ff4fa3;
+    --success:#7cf7c1;
+    --danger:#ff5c8a;
+
+    --bg: linear-gradient(135deg, #ffd1e8, #ffeef7, #d9f3ff);
+
+    --panel: rgba(255,255,255,0.85);
+
+    --border:#ff8fc7;
+
+    --text:#2b2b2b;
+
+    --shadow:
+        0 8px 20px rgba(255, 105, 180, 0.25),
+        0 0 30px rgba(255, 192, 203, 0.2);
+}
+
+body{
+    font-family: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+
+    background-image: url('y2kbackground.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+
+    color: var(--text);
+
+    height:100vh;
+    overflow:hidden;
+}
+
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background: rgba(255, 255, 255, 0.4);
+
+    pointer-events: none;
+}
+
+body > *{
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    height: 90px;
+
+    background-image: url("header.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;  /* 👈 핵심 */
+    padding-left: 25px;
+}
+
+.logo{
+
+    font-size:24px;
+
+    font-weight:700;
+
+}
+
+.toolbar{
+    display: flex;
+    gap: 10px;
+
+    margin-left: auto;
+    margin-right: 20px;  /* 💖 오른쪽 여백 */
+}
+
+.btn{
+    border: none;
+    border-radius: 999px; /* 💖 완전 둥글 */
+
+    padding: 10px 18px;
+
+    font-family: "Fredoka", sans-serif;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+  /* 💖 6번 glossy 여기 들어감 */
+    background-image: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.3),
+        rgba(0,0,0,0.1)
+    );
+}
+
+.btn:hover{
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+}
+
+.btn:active{
+    transform: scale(0.97);
+}
+
+/* 💖 핑크 (기본 메인 버튼) */
+.primary{
+    background: #ff4fa3;
+    color: white;
+}
+
+/* 💗 연핑크 (삭제 버튼 같은 거) */
+.danger{
+    background: #ffb6d5;
+    color: white;
+}
+
+/* 🫧 민트 (보조 버튼) */
+.mint{
+    background: #7fffd4;
+    color: #333;
+
+}
+
+.success{
+
+    background:var(--success);
+
+    color:white;
+
+}
+
+.danger{
+
+    background:var(--danger);
+
+    color:white;
+
+}
+
+/* =========================
+   FILE INPUT
+========================= */
+
+#pdfInput{
+
+    display:none;
+
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.mainLayout{
+
+    height:
+    calc(100vh - 72px);
+
+    display:flex;
+
+}
+
+/* =========================
+   LEFT PANEL
+========================= */
+
+.leftPanel{
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+
+    border-radius: 20px;
+
+    border: 2px solid #ffb6d5;
+
+    padding: 10px;
+
+  height: 100vh;
+    overflow-y: auto; /* 💖 여기만 스크롤 */
+}
+
+.panelTitle{
+
+    padding:14px;
+
+    font-weight:700;
+
+    border-bottom:
+    1px solid var(--border);
+
+}
+
+/* =========================
+   PAGE LIST
+========================= */
+
+#pageList{
+
+    padding:10px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.pageItem{
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 10px;
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+
+    border: 2px solid transparent;
+
+    transition: 0.2s;
+
+    cursor: pointer;
+}
+
+.pageItem:hover{
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 25px rgba(255,105,180,0.25);
+
+    border-color: #ff66cc;
+}
+
+.pageItem.active{
+
+    border-color:
+    var(--primary);
+
+}
+
+.pageCheckbox{
+
+    margin-bottom:8px;
+
+}
+
+.pageThumb{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 120px;
+
+    background: linear-gradient(135deg, #fff0f7, #e0f7ff);
+    /* 💖 핑크 + 민트 느낌 */
+
+    border-radius: 14px;
+
+    border: 2px solid rgba(255, 105, 180, 0.2);
+
+    overflow: hidden;
+
+    box-shadow: inset 0 0 10px rgba(255,255,255,0.6);
+}
+
+.pageThumb canvas{
+    width: 100%;
+    height: auto;
+
+    border-radius: 10px;
+}
+
+.pageLabel{
+    text-align: center;
+    font-size: 12px;
+    margin-top: 6px;
+
+    color: #ff4fa3;
+    font-weight: 600;
+}
+
+/* =========================
+   VIEWER
+========================= */
+
+.viewerPanel{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* =========================
+   DROP ZONE
+========================= */
+
+#dropZone{
+
+    margin:20px;
+
+    border: 3px dashed #ff8fc7;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    color:#ff4fa3;
+
+    background: rgba(255,255,255,0.7);
+
+    box-shadow: 0 0 20px rgba(255, 192, 203, 0.3);
+
+    transition:0.2s;
+}
+
+#dropZone.dragover{
+    transform: scale(1.02);
+    background:white;
+}
+
+/* =========================
+   PREVIEW
+========================= */
+
+#previewWrapper{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:auto;
+
+    padding:20px;
+
+}
+
+#previewCanvas{
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =========================
+   STATUS BAR
+========================= */
+
+#statusBar{
+
+    height:48px;
+
+    background:white;
+
+    border-top:
+    1px solid var(--border);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 20px;
+
+}
+
+/* =========================
+   SORTABLE
+========================= */
+
+.sortable-ghost{
+
+    opacity:.3;
+
+}
+
+.sortable-chosen{
+
+    transform:
+    scale(1.02);
+
+}
+
+/* =========================
+   LOADING
+========================= */
+
+#loadingOverlay{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    rgba(0,0,0,.45);
+
+    z-index:9999;
+
+}
+
+.loadingBox{
+
+    background: linear-gradient(135deg, #fff, #ffe6f7);
+
+    border-radius:20px;
+
+    padding:30px 40px;
+
+    font-weight:800;
+
+    border:2px solid #ff8fc7;
+
+    box-shadow: 0 0 20px rgba(255,105,180,0.25);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    .mainLayout{
+
+        flex-direction:column;
+
+    }
+
+    .leftPanel{
+
+        width:100%;
+
+        height:220px;
+
+        border-right:none;
+
+        border-bottom:
+        1px solid var(--border);
+
+    }
+
+}

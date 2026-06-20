@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>💖 Pink PDF Studio ✨</title>
+
+<!-- PDF.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<!-- PDF-LIB -->
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib/dist/pdf-lib.min.js"></script>
+
+<!-- SortableJS -->
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- 로딩 -->
+
+<div id="loadingOverlay">
+    <div class="loadingBox">
+        PDF 처리중...
+    </div>
+</div>
+
+<!-- 헤더 -->
+
+<header>
+
+   <div class="logo"></div>
+
+    <div class="toolbar">
+
+        <label
+            for="pdfInput"
+            class="btn primary"
+        >
+            Add PDF
+        </label>
+
+        <button
+            id="deleteSelectedBtn"
+            class="btn danger"
+        >
+            Delete Selected
+        </button>
+
+        <button
+            id="duplicateBtn"
+            class="btn"
+        >
+            Duplicate Page
+        </button>
+
+        <button
+            id="rotateLeftBtn"
+            class="btn"
+        >
+            ↺
+        </button>
+
+        <button
+            id="rotateRightBtn"
+            class="btn"
+        >
+            ↻
+        </button>
+
+        <button
+            id="downloadBtn"
+            class="btn success"
+        >
+            Save PDF
+        </button>
+
+    </div>
+
+</header>
+
+<input
+    type="file"
+    id="pdfInput"
+    accept=".pdf"
+    multiple
+>
+
+<!-- 메인 -->
+
+<div class="mainLayout">
+
+    <!-- 좌측 -->
+
+    <aside class="leftPanel">
+
+        <div class="panelTitle">
+
+            페이지
+
+        </div>
+
+        <div id="pageList">
+
+        </div>
+
+    </aside>
+
+    <!-- 우측 -->
+
+    <section class="viewerPanel">
+
+        <!-- 업로드 영역 -->
+
+        <div id="dropZone">
+
+            PDF를 여기에 드래그하거나
+            상단의 PDF 추가 버튼을 사용하세요
+
+        </div>
+
+        <!-- 미리보기 -->
+
+        <div id="previewWrapper">
+
+            <canvas id="previewCanvas"></canvas>
+
+        </div>
+
+        <!-- 상태 -->
+
+        <div id="statusBar">
+
+            <span id="pageCount">
+                총 0 페이지
+            </span>
+
+            <span id="selectedCount">
+                선택 0개
+            </span>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- 카드 템플릿 -->
+
+<template id="pageTemplate">
+
+    <div class="pageItem">
+
+        <div class="pageCheckbox">
+
+            <input
+                type="checkbox"
+                class="selectPage"
+            >
+
+        </div>
+
+        <div class="pageThumb">
+
+        </div>
+
+        <div class="pageLabel">
+
+        </div>
+
+    </div>
+
+</template>
+
+<script src="app.js"></script>
+
+</body>
+</html>
